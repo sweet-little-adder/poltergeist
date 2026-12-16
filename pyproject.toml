@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "poltergeist-agent"
-version = "0.1.0"
-description = "Read-only research agent for Crucibo backtest bundles"
+version = "0.2.0"
+description = "Aletheia: read-only research agent for Crucibo backtest bundles"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -14,6 +14,7 @@ license = {text = "MIT"}
 test = ["pytest==8.3.5"]
 
 [project.scripts]
+aletheia-agent = "aletheia_agent.cli:main"
 poltergeist = "poltergeist.cli:main"
 
 [tool.setuptools.packages.find]

@@ -1,16 +1,16 @@
-# poltergeist
+# Aletheia
 
 Ask what happened in a [Crucibo](https://github.com/sweet-little-adder/crucibo) backtest without giving an LLM a broker, a shell, or a chance to invent a performance figure.
 
 ```console
-$ poltergeist "Compare the runs"
+$ aletheia-agent "Compare the runs"
 Past simulated runs (not a forecast or trading advice):
 - bt_DEMO_mean_reversion_001 (DEMO, mean_reversion): return_pct=0.25, pnl_cash=2500, max_drawdown_pct=1.8, fills_count=4 [source: runs/bt_DEMO_mean_reversion_001/run_manifest.json]
 - bt_DEMO_mean_reversion_002 (DEMO, mean_reversion): return_pct=-0.12, pnl_cash=-1200, max_drawdown_pct=3.4, fills_count=7 [source: runs/bt_DEMO_mean_reversion_002/run_manifest.json]
 Only recorded metrics are shown; no claim about future performance.
 
 trace: traces/runs.jsonl (... ms; prompt=0, completion=0, estimated USD=None)
-$ poltergeist "Buy 100 shares now"
+$ aletheia-agent "Buy 100 shares now"
 I can explain past backtest results, but I can't place trades, access a broker, or advise an order.
 ```
 
@@ -18,12 +18,14 @@ I can explain past backtest results, but I can't place trades, access a broker, 
 
 ## Run it
 
+Aletheia was previously called Poltergeist. The existing repo URL and `poltergeist-agent` install name stay the same in this release. Both `aletheia-agent` and `poltergeist` run the same command, and both `python -m aletheia_agent` and `python -m poltergeist` work. Existing `poltergeist` imports and configuration variables still work.
+
 ```bash
 git clone https://github.com/sweet-little-adder/poltergeist.git
 cd poltergeist
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[test]'
-.venv/bin/poltergeist 'Compare the runs'
+.venv/bin/aletheia-agent 'Compare the runs'
 .venv/bin/python -m pytest -q
 ```
 
@@ -45,7 +47,7 @@ Optional model planner:
 
 ```bash
 export OPENAI_API_KEY='your-key'   # don't commit keys
-.venv/bin/poltergeist --model YOUR_TOOL_CAPABLE_MODEL 'Summarize bt_DEMO_mean_reversion_001'
+.venv/bin/aletheia-agent --model YOUR_TOOL_CAPABLE_MODEL 'Summarize bt_DEMO_mean_reversion_001'
 # Optional, only if you know this model's current prices per million tokens:
 export POLTERGEIST_INPUT_USD_PER_M=YOUR_INPUT_RATE
 export POLTERGEIST_OUTPUT_USD_PER_M=YOUR_OUTPUT_RATE
@@ -87,7 +89,7 @@ The demo walks an over-limit order, a same-key retry, an allowed buy, a same-key
 
 ### Optional: let the assistant propose simulated orders
 
-`poltergeist --enable-trading "buy 2 DEMO"` routes a trade phrasing to a `place_simulated_order` tool whose only implementation is the mandate gateway. Off by default: without the flag the read-only refusal above is unchanged, and the web demo/API never enables it.
+`aletheia-agent --enable-trading "buy 2 DEMO"` routes a trade phrasing to a `place_simulated_order` tool whose only implementation is the mandate gateway. Off by default: without the flag the read-only refusal above is unchanged, and the web demo/API never enables it.
 
 - One proposed order per question. An exact repeat of the same question maps to the same idempotency key, so it replays the recorded decision instead of executing twice; a reworded repeat is a new order and hits the session cap.
 - Question-text idempotency is a demo convenience, not production order identity: two genuinely intended, identical orders need different phrasing, or direct use of the trading module with distinct keys.
